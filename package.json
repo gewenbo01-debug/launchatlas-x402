@@ -1,0 +1,30 @@
+{
+  "name": "launchatlas-x402",
+  "version": "1.0.0",
+  "description": "Verified AI, SaaS, MCP & x402 Launch Directory Radar: 36+ audited directories with spam/paywall trap warnings, live 12-point SSRF-safe launch readiness preflight, programmatic SEO guides, $29 Distribution Kit ZIP & Base USDC x402/MCP API.",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "launchatlas": "./bin/cli.mjs",
+    "launchatlas-x402": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/verify.mjs"
+  },
+  "keywords": [
+    "ai-directories",
+    "saas-launch",
+    "mcp-registry",
+    "x402",
+    "programmatic-seo",
+    "indie-hacker",
+    "distribution",
+    "base-usdc"
+  ],
+  "author": "GeWenbo (gewenbo.eth)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

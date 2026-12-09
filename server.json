@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gewenbo01-debug/launchatlas-x402",
+  "description": "36+ audited AI/SaaS/MCP launch directories, trap warnings & 12-point readiness preflight.",
+  "repository": {
+    "url": "https://github.com/gewenbo01-debug/launchatlas-x402",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "icons": [
+    {
+      "src": "https://launchatlas.psyverse.fun/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://launchatlas.psyverse.fun/mcp"
+    }
+  ]
+}
