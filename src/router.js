@@ -133,7 +133,7 @@ export async function routeRequest(req, res, deps = {}) {
     }
   }
 
-  if (pathname === "/api/launch-audit" && method === "GET") {
+  if (pathname === "/api/launch-audit" && (method === "GET" || rawMethod === "POST")) {
     const resourceUrl = `${baseUrl}/api/launch-audit`;
     const description = "12-point launch readiness preflight + eligible 36+ directory plan & generated llms.txt ($0.01 Base USDC)";
     const payBody = buildPaymentRequiredBody({
@@ -153,12 +153,14 @@ export async function routeRequest(req, res, deps = {}) {
     }
 
     try {
+      const bodyParams = rawMethod === "POST" ? await readJsonBody(req).catch(() => ({})) : {};
+      const params = { ...query, ...bodyParams };
       const settled = await verifyAndSettleX402({
         headers: req.headers || {},
         amountAtomic: PRICING.launchAuditAtomic,
         resourceUrl,
         description,
-        preVerifyFn: async () => assertSafePublicUrl(query.url),
+        preVerifyFn: async () => assertSafePublicUrl(params.url),
         fetchFn: deps.fetchFn,
       });
 
@@ -172,7 +174,7 @@ export async function routeRequest(req, res, deps = {}) {
         );
       }
 
-      const report = await auditLaunchReadiness(query.url, { fetcher: deps.fetcher });
+      const report = await auditLaunchReadiness(params.url, { fetcher: deps.fetcher });
       const settleB64 = encodeBase64Json(settled.settlement);
       return sendJson(
         res,
